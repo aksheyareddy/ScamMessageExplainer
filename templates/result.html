@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        AI Analysis Result - Scam Message Explainer AI
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* =====================================================
+           RESULT PAGE
+        ===================================================== */
+
+        .result-page {
+            width: 92%;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 55px 0 80px;
+        }
+
+
+        /* =====================================================
+           RESULT HERO
+        ===================================================== */
+
+        .result-hero {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+
+        .result-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 16px;
+            margin-bottom: 20px;
+
+            border: 1px solid rgba(129, 140, 248, 0.30);
+            border-radius: 30px;
+
+            background: rgba(99, 102, 241, 0.09);
+
+            color: #a5b4fc;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        .result-hero h1 {
+            color: #f8fafc;
+
+            font-size: clamp(32px, 5vw, 48px);
+
+            line-height: 1.1;
+
+            margin-bottom: 12px;
+
+            letter-spacing: -1px;
+        }
+
+
+        .result-hero h1 span {
+            background:
+                linear-gradient(
+                    90deg,
+                    #818cf8,
+                    #c084fc,
+                    #38bdf8
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .result-hero p {
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           ANALYZED MESSAGE
+        ===================================================== */
+
+        .analyzed-message-card {
+
+            padding: 24px;
+
+            margin-bottom: 25px;
+
+            border: 1px solid rgba(148, 163, 184, 0.14);
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(30, 41, 79, 0.70),
+                    rgba(15, 23, 42, 0.80)
+                );
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.20);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+
+        .message-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .message-heading-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                rgba(99, 102, 241, 0.13);
+
+            border: 1px solid rgba(129, 140, 248, 0.18);
+
+            font-size: 19px;
+        }
+
+
+        .message-heading h2 {
+            color: #f1f5f9;
+
+            font-size: 17px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .message-heading p {
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+
+        .message-content {
+            max-height: 155px;
+
+            overflow-y: auto;
+
+            padding: 16px 18px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(2, 6, 23, 0.55);
+
+            border: 1px solid rgba(148, 163, 184, 0.10);
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+
+            word-break: break-word;
+        }
+
+
+        .message-content::-webkit-scrollbar {
+            width: 5px;
+        }
+
+
+        .message-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+
+        .message-content::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+
+
+        /* =====================================================
+           SUMMARY BOXES
+        ===================================================== */
+
+        .result-summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 17px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .result-box {
+
+            min-height: 145px;
+
+            padding: 22px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            border: 1px solid rgba(148, 163, 184, 0.13);
+
+            border-radius: 19px;
+
+            background:
+                rgba(15, 23, 42, 0.68);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.15);
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+
+        .result-box:hover {
+            transform: translateY(-3px);
+
+            border-color:
+                rgba(129, 140, 248, 0.30);
+        }
+
+
+        .result-label {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.4px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .result-value {
+
+            display: flex;
+            align-items: center;
+
+            gap: 9px;
+
+            color: #f8fafc;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            line-height: 1.4;
+        }
+
+
+        .scam-text {
+            color: #fb7185;
+        }
+
+
+        .safe-text {
+            color: #34d399;
+        }
+
+
+        .high-risk {
+            color: #fb7185;
+        }
+
+
+        .medium-risk {
+            color: #fbbf24;
+        }
+
+
+        .low-risk {
+            color: #34d399;
+        }
+
+
+        .category-text {
+            color: #a5b4fc;
+
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           RESULT CARDS
+        ===================================================== */
+
+        .result-card {
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            border: 1px solid rgba(148, 163, 184, 0.13);
+
+            border-radius: 19px;
+
+            background:
+                rgba(15, 23, 42, 0.67);
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .result-card-heading {
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .result-card-heading span {
+
+            width: 39px;
+            height: 39px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            background:
+                rgba(99, 102, 241, 0.12);
+
+            border: 1px solid rgba(129, 140, 248, 0.15);
+
+            font-size: 18px;
+        }
+
+
+        .result-card-heading h3 {
+
+            color: #f1f5f9;
+
+            font-size: 17px;
+        }
+
+
+        .summary-text {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           LISTS
+        ===================================================== */
+
+        .red-flags,
+        .advice-list {
+
+            list-style: none;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+
+        .red-flags li,
+        .advice-list li {
+
+            position: relative;
+
+            padding: 12px 14px 12px 40px;
+
+            border-radius: 11px;
+
+            background:
+                rgba(2, 6, 23, 0.35);
+
+            border: 1px solid rgba(148, 163, 184, 0.08);
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            line-height: 1.55;
+        }
+
+
+        .red-flags li::before {
+
+            content: "⚠";
+
+            position: absolute;
+
+            left: 14px;
+            top: 12px;
+
+            color: #fb7185;
+
+            font-size: 15px;
+        }
+
+
+        .advice-list li::before {
+
+            content: "✓";
+
+            position: absolute;
+
+            left: 15px;
+            top: 12px;
+
+            color: #34d399;
+
+            font-weight: 800;
+        }
+
+
+        .no-flags {
+
+            padding: 14px;
+
+            border-radius: 11px;
+
+            background:
+                rgba(52, 211, 153, 0.06);
+
+            border: 1px solid rgba(52, 211, 153, 0.12);
+
+            color: #86efac;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           TWO COLUMN SECTION
+        ===================================================== */
+
+        .result-two-column {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        .result-two-column .result-card {
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =====================================================
+           EXPLAINABLE AI
+        ===================================================== */
+
+        .explainable-card {
+
+            padding: 25px;
+
+            margin-top: 5px;
+            margin-bottom: 25px;
+
+            border-radius: 19px;
+
+            border: 1px solid rgba(129, 140, 248, 0.17);
+
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(99, 102, 241, 0.09),
+                    rgba(139, 92, 246, 0.05)
+                );
+        }
+
+
+        .explainable-top {
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .explainable-icon {
+
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                rgba(99, 102, 241, 0.15);
+
+            font-size: 20px;
+        }
+
+
+        .explainable-top h3 {
+
+            color: #e0e7ff;
+
+            font-size: 16px;
+        }
+
+
+        .explainable-card p {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           DISCLAIMER
+        ===================================================== */
+
+        .disclaimer {
+
+            padding: 17px 20px;
+
+            margin-bottom: 30px;
+
+            border: 1px solid rgba(251, 191, 36, 0.16);
+
+            border-radius: 14px;
+
+            background:
+                rgba(251, 191, 36, 0.05);
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+            line-height: 1.7;
+        }
+
+
+        .disclaimer strong {
+
+            color: #fbbf24;
+        }
+
+
+        /* =====================================================
+           ACTION BUTTONS
+        ===================================================== */
+
+        .result-actions {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 10px;
+        }
+
+
+        .action-button {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 13px 22px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+
+        .primary-action {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 10px 25px rgba(79, 70, 229, 0.25);
+        }
+
+
+        .primary-action:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 15px 35px rgba(99, 102, 241, 0.35);
+        }
+
+
+        .secondary-action {
+
+            background:
+                rgba(30, 41, 59, 0.70);
+
+            border: 1px solid rgba(148, 163, 184, 0.16);
+
+            color: #cbd5e1;
+        }
+
+
+        .secondary-action:hover {
+
+            transform: translateY(-2px);
+
+            background:
+                rgba(51, 65, 85, 0.70);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE TABLET
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .result-summary {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .result-two-column {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE MOBILE
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .result-page {
+
+                width: 92%;
+
+                padding-top: 40px;
+                padding-bottom: 60px;
+            }
+
+
+            .result-hero h1 {
+
+                font-size: 34px;
+            }
+
+
+            .result-hero p {
+
+                font-size: 13px;
+            }
+
+
+            .analyzed-message-card,
+            .result-card,
+            .explainable-card {
+
+                padding: 19px;
+            }
+
+
+            .result-box {
+
+                min-height: 120px;
+
+                padding: 18px;
+            }
+
+
+            .result-value {
+
+                font-size: 16px;
+            }
+
+
+            .category-text {
+
+                font-size: 14px;
+            }
+
+
+            .result-actions {
+
+                flex-direction: column;
+            }
+
+
+            .action-button {
+
+                width: 100%;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+        ===================================================== */
+
+        @media (max-width: 400px) {
+
+            .result-page {
+
+                width: 94%;
+            }
+
+
+            .result-hero h1 {
+
+                font-size: 30px;
+            }
+
+
+            .result-card-heading h3 {
+
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     BACKGROUND DECORATION
+========================================================= -->
+
+<div class="background-decoration decoration-one"></div>
+<div class="background-decoration decoration-two"></div>
+<div class="background-decoration decoration-three"></div>
+
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <div class="logo">
+
+            <span class="logo-icon">
+                🛡️
+            </span>
+
+            <span>
+                Scam Message Explainer
+            </span>
+
+        </div>
+
+
+        <div class="nav-tag">
+
+            <span class="status-dot"></span>
+
+            Explainable AI
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     RESULT MAIN
+========================================================= -->
+
+<main class="result-page">
+
+
+    <!-- =====================================================
+         RESULT HERO
+    ====================================================== -->
+
+    <section class="result-hero">
+
+        <div class="result-hero-badge">
+
+            ✦ AI ANALYSIS COMPLETE
+
+        </div>
+
+
+        <h1>
+
+            Your Message
+            <span>Analysis</span>
+
+        </h1>
+
+
+        <p>
+
+            Here's what the AI found in this message.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ANALYZED MESSAGE
+    ====================================================== -->
+
+    <section class="analyzed-message-card">
+
+        <div class="message-heading">
+
+            <div class="message-heading-icon">
+                💬
+            </div>
+
+            <div>
+
+                <h2>
+                    Analyzed Message
+                </h2>
+
+                <p>
+                    The message submitted for AI analysis
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="message-content">
+            {{ message }}
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         STATUS / RISK / CATEGORY
+    ====================================================== -->
+
+    <div class="result-summary">
+
+
+        <!-- STATUS -->
+
+        <div class="result-box">
+
+            <span class="result-label">
+                STATUS
+            </span>
+
+
+            <div class="result-value
+                {% if result.Status == 'Likely Scam' %}
+                    scam-text
+                {% else %}
+                    safe-text
+                {% endif %}
+            ">
+
+                {% if result.Status == 'Likely Scam' %}
+
+                    🚨
+
+                {% else %}
+
+                    ✅
+
+                {% endif %}
+
+
+                {{ result.Status }}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RISK LEVEL -->
+
+        <div class="result-box">
+
+            <span class="result-label">
+                RISK LEVEL
+            </span>
+
+
+            <div class="result-value
+                {% if result.Risk_Level == 'High' %}
+                    high-risk
+                {% elif result.Risk_Level == 'Medium' %}
+                    medium-risk
+                {% else %}
+                    low-risk
+                {% endif %}
+            ">
+
+                {% if result.Risk_Level == 'High' %}
+
+                    🔴
+
+                {% elif result.Risk_Level == 'Medium' %}
+
+                    🟠
+
+                {% else %}
+
+                    🟢
+
+                {% endif %}
+
+
+                {{ result.Risk_Level }}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SCAM CATEGORY -->
+
+        <div class="result-box">
+
+            <span class="result-label">
+                SCAM CATEGORY
+            </span>
+
+
+            <div class="result-value category-text">
+
+                🏷️
+
+                {{ result.Scam_Category }}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         EXPLANATION
+    ====================================================== -->
+
+    <div class="result-card">
+
+        <div class="result-card-heading">
+
+            <span>
+                💡
+            </span>
+
+            <h3>
+                Explanation
+            </h3>
+
+        </div>
+
+
+        <p class="summary-text">
+
+            {{ result.Summary }}
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         RED FLAGS + SAFETY ADVICE
+    ====================================================== -->
+
+    <div class="result-two-column">
+
+
+        <!-- RED FLAGS -->
+
+        <div class="result-card">
+
+            <div class="result-card-heading">
+
+                <span>
+                    🚩
+                </span>
+
+                <h3>
+                    Red Flags Detected
+                </h3>
+
+            </div>
+
+
+            {% if result.Red_Flags %}
+
+            <ul class="red-flags">
+
+                {% for flag in result.Red_Flags %}
+
+                <li>
+                    {{ flag }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p class="no-flags">
+                No major red flags were detected.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- SAFETY ADVICE -->
+
+        <div class="result-card">
+
+            <div class="result-card-heading">
+
+                <span>
+                    🛡️
+                </span>
+
+                <h3>
+                    Safety Advice
+                </h3>
+
+            </div>
+
+
+            {% if result.Advice %}
+
+            <ul class="advice-list">
+
+                {% for advice in result.Advice %}
+
+                <li>
+                    {{ advice }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         EXPLAINABLE AI
+    ====================================================== -->
+
+    <section class="explainable-card">
+
+        <div class="explainable-top">
+
+            <div class="explainable-icon">
+                🤖
+            </div>
+
+            <h3>
+                Explainable AI
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            This system does more than simply classify a message.
+            It explains the detected risk, identifies suspicious
+            warning signs and provides practical safety advice
+            so that users can better understand why a message
+            may be suspicious.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         DISCLAIMER
+    ====================================================== -->
+
+    <div class="disclaimer">
+
+        <strong>
+            ⚠️ Important:
+        </strong>
+
+        AI analysis is an educational aid and cannot
+        guarantee that a message is completely safe or fraudulent.
+
+        Always verify important messages through official
+        channels.
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ACTION BUTTONS
+    ====================================================== -->
+
+    <div class="result-actions">
+
+        <a
+            href="{{ url_for('index') }}"
+            class="action-button primary-action"
+        >
+
+            ← Analyze Another Message
+
+        </a>
+
+
+        <a
+            href="{{ url_for('index') }}"
+            class="action-button secondary-action"
+        >
+
+            🏠 Back to Home
+
+        </a>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+
+        🛡️ Scam Message Explainer AI
+
+    </div>
+
+
+    <p>
+
+        Built with Python, Flask, HTML, CSS and Google Gemini AI
+
+    </p>
+
+
+    <div class="footer-line"></div>
+
+
+    <p class="footer-small">
+
+        AI analysis is an educational aid and cannot guarantee
+        that a message is completely safe or fraudulent.
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

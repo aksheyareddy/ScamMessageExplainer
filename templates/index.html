@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Scam Message Explainer AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     BACKGROUND DECORATION
+========================================================= -->
+
+<div class="background-decoration decoration-one"></div>
+<div class="background-decoration decoration-two"></div>
+<div class="background-decoration decoration-three"></div>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span>Scam Message Explainer</span>
+        </div>
+
+        <div class="nav-tag">
+            <span class="status-dot"></span>
+            Explainable AI
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================================
+     MAIN CONTAINER
+========================================================= -->
+
+<main class="main-container">
+
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            <span>✦</span>
+            AI-POWERED MESSAGE SECURITY
+        </div>
+
+
+        <div class="hero-icon-wrapper">
+
+            <div class="hero-glow"></div>
+
+            <div class="hero-icon">
+                🛡️
+            </div>
+
+        </div>
+
+
+        <h1>
+            Scam Message
+            <span>Explainer AI</span>
+        </h1>
+
+
+        <p class="hero-description">
+            Understand suspicious messages with AI-powered
+            explanations, red flags, risk levels and practical
+            safety advice.
+        </p>
+
+
+        <div class="hero-points">
+
+            <div class="hero-point">
+                <span>✓</span>
+                AI Analysis
+            </div>
+
+            <div class="hero-point">
+                <span>✓</span>
+                Risk Detection
+            </div>
+
+            <div class="hero-point">
+                <span>✓</span>
+                Safety Guidance
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MESSAGE INPUT CARD
+    ====================================================== -->
+
+    <section class="input-card">
+
+
+        <!-- CARD TOP -->
+
+        <div class="card-top">
+
+            <div class="card-title-area">
+
+                <div class="section-icon">
+                    💬
+                </div>
+
+                <div>
+
+                    <h2>
+                        Analyze a Message
+                    </h2>
+
+                    <p>
+                        Paste an SMS or email message below
+                        and let AI explain it.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="secure-badge">
+                🔒 Secure Analysis
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MESSAGE FORM
+        ================================================== -->
+
+        <form action="{{ url_for('analyze') }}" method="POST">
+
+
+            <label for="message">
+                SMS / Email Message
+            </label>
+
+
+            <div class="textarea-wrapper">
+
+                <div class="textarea-icon">
+                    ✉️
+                </div>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="8"
+                    maxlength="10000"
+                    placeholder="Example: URGENT! Your bank account will be blocked today. Click the link to verify your account..."
+                    required
+                >{{ message|default('') }}</textarea>
+
+            </div>
+
+
+            <div class="input-footer">
+
+                <span>
+                    <span class="mini-icon">🔍</span>
+                    AI will analyze the message for common
+                    scam indicators.
+                </span>
+
+                <span>
+                    Maximum 10,000 characters
+                </span>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="analyze-button"
+            >
+
+                <span class="button-icon">
+                    ✨
+                </span>
+
+                <span>
+                    Analyze with AI
+                </span>
+
+                <span class="button-arrow">
+                    →
+                </span>
+
+            </button>
+
+
+        </form>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ALERT / ERROR MESSAGE
+    ====================================================== -->
+
+    {% if error %}
+
+    <section class="error-card">
+
+        <div class="error-icon">
+            ⚠️
+        </div>
+
+        <div class="error-content">
+
+            <h3>
+                Alert
+            </h3>
+
+            <p>
+                {{ error }}
+            </p>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+
+    <!-- =====================================================
+         FEATURE CARDS
+    ====================================================== -->
+
+    <section class="features-section">
+
+
+        <div class="section-heading-center">
+
+            <div class="small-label">
+                WHY USE IT?
+            </div>
+
+            <h2>
+                Smart Protection for Suspicious Messages
+            </h2>
+
+            <p>
+                More than just detecting scams — understand
+                why a message may be dangerous.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+
+            <!-- FEATURE 1 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon purple">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Analysis
+                </h3>
+
+                <p>
+                    Gemini AI examines the message for
+                    suspicious language and patterns.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon blue">
+                    🚨
+                </div>
+
+                <h3>
+                    Risk Detection
+                </h3>
+
+                <p>
+                    Identify whether a message is likely
+                    safe or potentially a scam.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon green">
+                    🛡️
+                </div>
+
+                <h3>
+                    Safety Advice
+                </h3>
+
+                <p>
+                    Get simple recommendations to help
+                    you stay protected.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         HOW IT WORKS
+    ====================================================== -->
+
+    <section class="how-section">
+
+
+        <div class="section-heading-center">
+
+            <div class="small-label">
+                SIMPLE PROCESS
+            </div>
+
+            <h2>
+                How It Works
+            </h2>
+
+            <p>
+                Four simple steps to understand a suspicious message.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+
+            <!-- STEP 1 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Enter Message
+                    </h3>
+
+                    <p>
+                        Paste an SMS or email into the
+                        analysis box.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        AI Analysis
+                    </h3>
+
+                    <p>
+                        Gemini AI examines the message
+                        for suspicious patterns.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Understand the Risk
+                    </h3>
+
+                    <p>
+                        The system explains the risk,
+                        category and warning signs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Stay Safe
+                    </h3>
+
+                    <p>
+                        Follow the AI-generated safety
+                        recommendations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SECURITY NOTE
+    ====================================================== -->
+
+    <section class="security-note">
+
+        <div class="security-note-icon">
+            🔐
+        </div>
+
+        <div>
+
+            <h3>
+                Your Safety Comes First
+            </h3>
+
+            <p>
+                Always verify important messages through
+                official channels. Never share OTPs,
+                passwords or sensitive banking information.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        🛡️ Scam Message Explainer AI
+    </div>
+
+    <p>
+        Built with Python, Flask, HTML, CSS and Google Gemini AI
+    </p>
+
+    <div class="footer-line"></div>
+
+    <p class="footer-small">
+        AI analysis is an educational aid and cannot guarantee
+        that a message is completely safe or fraudulent.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
