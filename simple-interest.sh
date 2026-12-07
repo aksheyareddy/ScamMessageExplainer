@@ -3,10 +3,10 @@
 echo "Enter the principal amount:"
 read principal
 
-echo "Enter the rate of interest (per annum):"
+echo "Enter the rate of interest:"
 read rate
 
-echo "Enter the time period (in years):"
+echo "Enter the time period:"
 read time
 
 simple_interest=$(awk "BEGIN { printf \"%.2f\", ($principal * $rate * $time) / 100 }")
